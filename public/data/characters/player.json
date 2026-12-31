@@ -1,0 +1,14 @@
+{
+  "characterId": "player_preset_00",
+  "characterName": "Unnamed Student (Milestone 1 placeholder)",
+  "assetFile": null,
+  "modelVersion": null,
+  "rigType": null,
+  "animationCompatibility": null,
+  "textureReferences": [],
+  "status": "placeholder",
+  "knownIssues": [
+    "No rigged GLB exists yet (07_DEVELOPMENT_STATUS.md Missing Assets). Rendered as a capsule primitive.",
+    "No StudentProfile.appearance fields populated — character creation (GDD §3) not implemented in this milestone."
+  ]
+}

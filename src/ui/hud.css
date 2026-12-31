@@ -1,0 +1,136 @@
+:root {
+  --hud-bg: rgba(10, 14, 20, 0.55);
+  --hud-border: rgba(255, 255, 255, 0.12);
+  --hud-text: #f1f4f8;
+  --hud-health: #e8594a;
+  --hud-energy: #3fa9f5;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#renderCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+#hud-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud-corner {
+  position: absolute;
+  padding: 10px 14px;
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  border-radius: 10px;
+  color: var(--hud-text);
+  font-size: 13px;
+  backdrop-filter: blur(6px);
+}
+
+.hud-top-left {
+  top: env(safe-area-inset-top, 12px);
+  left: 12px;
+  min-width: 180px;
+}
+
+.hud-top-right {
+  top: env(safe-area-inset-top, 12px);
+  right: 12px;
+  pointer-events: auto;
+}
+
+.hud-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.hud-bar-label {
+  width: 46px;
+  font-size: 11px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hud-bar-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.hud-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.15s ease-out;
+}
+
+.hud-bar-fill.health {
+  background: var(--hud-health);
+}
+
+.hud-bar-fill.energy {
+  background: var(--hud-energy);
+}
+
+.hud-fps {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+.hud-placeholder-tag {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 196, 0, 0.18);
+  color: #ffd866;
+  border: 1px solid rgba(255, 196, 0, 0.35);
+}
+
+.hud-select {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hud-text);
+  border: 1px solid var(--hud-border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.hud-select option {
+  color: #111;
+}
+
+.hud-camera-mode {
+  margin-top: 6px;
+  opacity: 0.75;
+  font-size: 11px;
+}
